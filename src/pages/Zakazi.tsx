@@ -242,7 +242,7 @@ const Zakazi = () => {
           
           <motion.div variants={itemVariants}>
             <DataTable
-              title="Все заказы"
+              title=""
               data={zakazi || []}
               columns={columns}
               loading={isLoading}

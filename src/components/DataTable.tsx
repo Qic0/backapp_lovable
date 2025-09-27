@@ -182,39 +182,41 @@ export const DataTable = ({ title, data, columns, loading, isFetching, emptyMess
       animate="visible"
       variants={tableVariants}
     >
-      <motion.div 
-        className="flex items-center justify-between"
-        variants={rowVariants}
-      >
-        <div className="flex items-center space-x-4">
-          <motion.h2 
-            className="text-xl font-semibold"
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.3 }}
-          >
-            {title}
-          </motion.h2>
-          {isFetching && (
+      {title && (
+        <motion.div 
+          className="flex items-center justify-between"
+          variants={rowVariants}
+        >
+          <div className="flex items-center space-x-4">
+            <motion.h2 
+              className="text-xl font-semibold"
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.3 }}
+            >
+              {title}
+            </motion.h2>
+            {isFetching && (
+              <motion.div 
+                className="text-sm text-muted-foreground"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+              >
+                <span className="animate-pulse">Обновление данных...</span>
+              </motion.div>
+            )}
             <motion.div 
               className="text-sm text-muted-foreground"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.3, delay: 0.1 }}
             >
-              <span className="animate-pulse">Обновление данных...</span>
+              {data.length} записей
             </motion.div>
-          )}
-          <motion.div 
-            className="text-sm text-muted-foreground"
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.3, delay: 0.1 }}
-          >
-            {data.length} записей
-          </motion.div>
-        </div>
-      </motion.div>
+          </div>
+        </motion.div>
+      )}
       
       {data.length === 0 ? (
         <motion.div 
