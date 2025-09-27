@@ -140,10 +140,10 @@ export const CreateTaskDialog = ({ trigger, open, onOpenChange }: CreateTaskDial
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!title || !dueDate || !selectedOrder || !salary) {
+    if (!title || !dueDate || !selectedOrder || !salary || !responsibleUser) {
       toast({
         title: "Ошибка",
-        description: "Заполните обязательные поля (название, заказ, срок, зарплата)",
+        description: "Заполните обязательные поля (название, заказ, ответственный, срок, зарплата)",
         variant: "destructive",
       });
       return;
@@ -237,8 +237,8 @@ export const CreateTaskDialog = ({ trigger, open, onOpenChange }: CreateTaskDial
           </div>
           
           <div>
-            <Label htmlFor="responsible">Ответственный</Label>
-            <Select value={responsibleUser} onValueChange={setResponsibleUser}>
+            <Label htmlFor="responsible">Ответственный *</Label>
+            <Select value={responsibleUser} onValueChange={setResponsibleUser} required>
               <SelectTrigger>
                 <SelectValue placeholder="Выберите ответственного" />
               </SelectTrigger>
