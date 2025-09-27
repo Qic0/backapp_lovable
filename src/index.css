@@ -1,0 +1,332 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Crimson+Pro:wght@300;400;500;600&family=Playfair+Display:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Editorial Minimalism 2026 Design System */
+
+@layer base {
+  :root {
+    /* Base Colors - Warm Editorial Palette */
+    --background: 30 15% 98%;
+    --foreground: 30 8% 12%;
+
+    /* Card System */
+    --card: 0 0% 100%;
+    --card-foreground: 30 8% 12%;
+    --card-border: 30 8% 92%;
+
+    /* Glass Morphism */
+    --glass: 0 0% 100% / 0.8;
+    --glass-border: 0 0% 100% / 0.2;
+
+    /* Brand Colors - Editorial Blue */
+    --primary: 225 84% 58%;
+    --primary-foreground: 0 0% 100%;
+    --primary-muted: 225 24% 92%;
+
+    /* Status Colors */
+    --status-new: 45 100% 68%;
+    --status-progress: 225 84% 58%;
+    --status-review: 285 84% 68%;
+    --status-done: 140 84% 58%;
+
+    /* Neutral System */
+    --secondary: 30 8% 96%;
+    --secondary-foreground: 30 8% 12%;
+    
+    --muted: 30 8% 94%;
+    --muted-foreground: 30 8% 45%;
+
+    --accent: 225 24% 92%;
+    --accent-foreground: 225 84% 58%;
+
+    /* Popover/Dropdown */
+    --popover: 0 0% 100%;
+    --popover-foreground: 30 8% 12%;
+
+    /* Interactive States */
+    --hover: 30 8% 92%;
+    --active: 30 8% 88%;
+
+    /* Semantic Colors */
+    --destructive: 0 84% 65%;
+    --destructive-foreground: 0 0% 100%;
+
+    --warning: 45 100% 68%;
+    --warning-foreground: 45 26% 15%;
+
+    --success: 140 84% 58%;
+    --success-foreground: 0 0% 100%;
+
+    /* Borders & Inputs */
+    --border: 30 8% 90%;
+    --input: 30 8% 96%;
+    --ring: 225 84% 58%;
+
+    /* Typography Scale */
+    --font-display: 'Inter', sans-serif;
+    --font-body: 'Crimson Pro', serif;
+
+    /* Editorial System Colors */
+    --editorial-primary: 17 24 39; /* Charcoal */
+    --editorial-muted: 115 115 115;
+    --editorial-accent: 201 166 107; /* Muted gold */
+    --editorial-warm: 246 245 243; /* Warm ivory */
+    --editorial-warm-bg: 246 245 243; /* Warm ivory bg */
+    
+    /* Editorial Typography */
+    --font-editorial-display: 'Playfair Display', 'Crimson Pro', serif;
+    --font-editorial-body: 'Inter', sans-serif;
+
+    /* Spacing & Layout */
+    --radius: 12px;
+    --radius-sm: 8px;
+    --radius-lg: 16px;
+
+    /* Animations */
+    --transition-base: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(30 8% 0% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(30 8% 0% / 0.1), 0 2px 4px -1px hsl(30 8% 0% / 0.06);
+    --shadow-lg: 0 10px 15px -3px hsl(30 8% 0% / 0.1), 0 4px 6px -2px hsl(30 8% 0% / 0.05);
+    --shadow-glass: 0 8px 32px 0 hsl(225 84% 58% / 0.12);
+
+    /* Glass Effect */
+    --backdrop-blur: blur(16px);
+    --backdrop-saturate: saturate(180%);
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 30 8% 8%;
+    --foreground: 30 8% 92%;
+    --card: 30 8% 10%;
+    --card-foreground: 30 8% 92%;
+    --border: 30 8% 18%;
+    --primary: 225 84% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 30 8% 12%;
+    --secondary-foreground: 30 8% 92%;
+    --muted: 30 8% 15%;
+    --muted-foreground: 30 8% 65%;
+    --accent: 225 24% 20%;
+    --accent-foreground: 225 84% 58%;
+    --popover: 30 8% 10%;
+    --popover-foreground: 30 8% 92%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    font-feature-settings: "liga" 1, "kern" 1;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Editorial Typography System */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  h1 {
+    font-size: clamp(3rem, 8vw, 5rem);
+  }
+
+  h2 {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+  }
+
+  h3 {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  p {
+    font-family: var(--font-body);
+    font-size: 1.125rem;
+    line-height: 1.8;
+    font-weight: 400;
+  }
+
+  /* Micro-interactions */
+  .micro-lift {
+    @apply transition-all duration-200 ease-out;
+  }
+
+  .micro-lift:hover {
+    transform: translateY(-2px);
+  }
+
+  /* Editorial Animations */
+  @keyframes editorial-fade-in {
+    0% {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes editorial-kerning-shift {
+    0% {
+      letter-spacing: 0.02em;
+    }
+    100% {
+      letter-spacing: 0.05em;
+    }
+  }
+
+  @keyframes editorial-underline {
+    0% {
+      transform: scaleX(0);
+    }
+    100% {
+      transform: scaleX(1);
+    }
+  }
+
+  .editorial-fade-in {
+    animation: editorial-fade-in 0.6s ease-out;
+  }
+
+  .editorial-kerning {
+    animation: editorial-kerning-shift 0.8s ease-out;
+  }
+
+  .editorial-underline {
+    position: relative;
+  }
+
+  .editorial-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: hsl(var(--editorial-accent));
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: editorial-underline 0.8s ease-out 0.4s forwards;
+  }
+
+  /* Editorial Typography Utilities */
+  .text-editorial-display {
+    font-family: var(--font-editorial-display);
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    line-height: 1.1;
+  }
+
+  .text-editorial-subtitle {
+    font-family: var(--font-editorial-body);
+    font-variant: small-caps;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: lowercase;
+  }
+
+  /* Glass morphism utility */
+  .glass {
+    background: hsla(var(--glass));
+    backdrop-filter: var(--backdrop-blur) var(--backdrop-saturate);
+    border: 1px solid hsla(var(--glass-border));
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary));
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  /* Editorial Button Variants */
+  .btn-editorial {
+    @apply px-8 py-4 rounded-lg font-display font-bold text-base tracking-tight;
+    @apply transition-all duration-200 ease-out;
+    @apply hover:scale-[1.02] hover:-translate-y-0.5;
+  }
+
+  .btn-primary {
+    @apply btn-editorial bg-primary text-primary-foreground;
+    @apply hover:shadow-lg active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply btn-editorial bg-transparent text-foreground;
+    @apply hover:bg-hover border border-border;
+  }
+
+  /* Kanban Column Styles */
+  .kanban-column {
+    @apply min-h-[600px] p-4 rounded-lg bg-card border border-card-border;
+    @apply transition-all duration-300 hover:shadow-md;
+  }
+
+  .kanban-card {
+    @apply p-4 mb-3 bg-card rounded-lg border border-card-border cursor-grab;
+    @apply micro-lift hover:shadow-md active:cursor-grabbing;
+    @apply transition-all duration-200;
+  }
+
+  .kanban-card:active {
+    @apply scale-[1.02] rotate-1 shadow-lg;
+  }
+
+  /* Status indicators */
+  .status-new { @apply bg-status-new; }
+  .status-progress { @apply bg-status-progress; }
+  .status-review { @apply bg-status-review; }
+  .status-done { @apply bg-status-done; }
+}
+
+@layer utilities {
+  .text-display {
+    font-family: var(--font-display);
+  }
+
+  .text-body {
+    font-family: var(--font-body);
+  }
+
+  .editorial-spacing {
+    @apply space-y-8;
+  }
+
+  .purposeful-space {
+    padding: clamp(2rem, 8vw, 6rem) clamp(1rem, 4vw, 3rem);
+  }
+}
