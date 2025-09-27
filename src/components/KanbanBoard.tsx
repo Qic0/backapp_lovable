@@ -50,45 +50,8 @@ const KanbanBoard = () => {
     }
     setDraggedOrder(null);
   };
-  if (isLoading) {
-    return (
-      <motion.div 
-        className="purposeful-space"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-      >
-        <div className="max-w-7xl mx-auto">
-          <div className="mb-12 text-center editorial-spacing">
-            <motion.h1 
-              className="font-display font-black tracking-tight mb-4"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.6 }}
-            >
-              Панель управления заказами
-            </motion.h1>
-            <motion.p 
-              className="text-muted-foreground text-lg max-w-2xl mx-auto"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.6 }}
-            >
-              Загрузка заказов...
-            </motion.p>
-            <motion.div
-              className="flex justify-center mt-8"
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.6, duration: 0.4 }}
-            >
-              <div className="w-8 h-8 border-4 border-primary/20 border-t-primary rounded-full animate-spin" />
-            </motion.div>
-          </div>
-        </div>
-      </motion.div>
-    );
-  }
+  // Показываем загрузку только в самом начале, но всегда рендерим основную структуру
+  const showLoadingSpinner = isLoading && Object.values(orders).every(columnOrders => columnOrders.length === 0);
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -120,44 +83,61 @@ const KanbanBoard = () => {
       animate="visible"
     >
       <div className="max-w-7xl mx-auto">
-        <motion.div 
-          className="mb-12 text-center editorial-spacing"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2, duration: 0.6 }}
-        >
-          {/* Header content if needed */}
-        </motion.div>
-
-        <div className="overflow-x-auto">
+        {showLoadingSpinner ? (
           <motion.div 
-            className="flex gap-6 min-w-max justify-center"
-            variants={containerVariants}
+            className="mb-12 text-center editorial-spacing"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
           >
-            {columns.map((column, index) => (
-              <motion.div 
-                key={column.id} 
-                className="w-60 flex-shrink-0"
-                variants={columnVariants}
-                whileHover={{ y: -2 }}
-                transition={{ type: "spring", stiffness: 300, damping: 30 }}
-              >
-                <KanbanColumn 
-                  column={column} 
-                  orders={orders[column.id]} 
-                  onMoveOrder={moveOrder} 
-                  onDragOver={handleDragOver} 
-                  onDrop={handleDrop} 
-                  onUpdateColumnTitle={updateColumnTitle} 
-                  draggedOrder={draggedOrder} 
-                  onDragStart={handleDragStart} 
-                  onDragEnd={handleDragEnd}
-                  columnIndex={index}
-                />
-              </motion.div>
-            ))}
+            <motion.p 
+              className="text-muted-foreground text-lg max-w-2xl mx-auto mb-8"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2, duration: 0.6 }}
+            >
+              Загрузка заказов...
+            </motion.p>
+            <motion.div
+              className="flex justify-center"
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.4, duration: 0.4 }}
+            >
+              <div className="w-8 h-8 border-4 border-primary/20 border-t-primary rounded-full animate-spin" />
+            </motion.div>
           </motion.div>
-        </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <motion.div 
+              className="flex gap-6 min-w-max justify-center"
+              variants={containerVariants}
+            >
+              {columns.map((column, index) => (
+                <motion.div 
+                  key={column.id} 
+                  className="w-60 flex-shrink-0"
+                  variants={columnVariants}
+                  whileHover={{ y: -2 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                >
+                  <KanbanColumn 
+                    column={column} 
+                    orders={orders[column.id] || []} 
+                    onMoveOrder={moveOrder} 
+                    onDragOver={handleDragOver} 
+                    onDrop={handleDrop} 
+                    onUpdateColumnTitle={updateColumnTitle} 
+                    draggedOrder={draggedOrder} 
+                    onDragStart={handleDragStart} 
+                    onDragEnd={handleDragEnd}
+                    columnIndex={index}
+                  />
+                </motion.div>
+              ))}
+            </motion.div>
+          </div>
+        )}
       </div>
     </motion.div>
   );

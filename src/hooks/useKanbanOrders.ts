@@ -46,7 +46,7 @@ export const useKanbanOrders = () => {
   const queryClient = useQueryClient();
 
   // Используем унифицированный хук для zakazi данных
-  const { data: zakaziData = [], isLoading: zakaziLoading } = useQuery({
+  const { data: zakaziData = [], isLoading: zakaziLoading, isInitialLoading: zakaziInitialLoading } = useQuery({
     queryKey: ['zakazi-kanban'],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -60,6 +60,7 @@ export const useKanbanOrders = () => {
     staleTime: 5 * 60 * 1000, // Увеличиваем staleTime для консистентности
     gcTime: 10 * 60 * 1000, // Увеличиваем gcTime
     refetchOnWindowFocus: false,
+    refetchOnReconnect: true,
     placeholderData: [], // Заменяем keepPreviousData на placeholderData
   });
 
@@ -79,7 +80,7 @@ export const useKanbanOrders = () => {
     refetchOnWindowFocus: false,
   });
 
-  const isLoading = zakaziLoading || zadachiLoading;
+  const isLoading = zakaziInitialLoading;
 
   // Transform zakazi data to kanban format
   const transformZakaziToKanbanOrder = (zakaz: Tables<'zakazi'>): KanbanOrder => {
