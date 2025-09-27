@@ -154,49 +154,48 @@ const OrderCard = ({ order, columnId, onMoveOrder, onDragStart, onDragEnd, isDra
               {order.client}
             </motion.p>
 
+            {/* Дата под клиентом */}
+            <motion.div 
+              className="flex items-center space-x-1"
+              initial={{ opacity: 0, x: -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.2 }}
+            >
+              <Clock className="w-3 h-3 text-muted-foreground" />
+              <span className="font-body text-xs text-muted-foreground">
+                {formatDate(order.dueDate)}
+              </span>
+            </motion.div>
+
             {/* Описание (если есть) */}
             {order.description && (
               <motion.p 
                 className="text-muted-foreground font-body text-sm leading-relaxed line-clamp-2"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ delay: 0.2 }}
+                transition={{ delay: 0.25 }}
               >
                 {order.description}
               </motion.p>
             )}
 
-            {/* Стоимость и дата */}
+            {/* Стоимость */}
             <motion.div 
               className="flex items-center justify-between pt-2 border-t border-card-border"
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.25 }}
+              transition={{ delay: 0.3 }}
             >
-              <div className="flex items-center space-x-4 text-xs text-muted-foreground">
-                <motion.div 
-                  className="flex items-center space-x-1"
-                  whileHover={{ scale: 1.05 }}
-                  transition={{ type: "spring", stiffness: 300 }}
-                >
-                  <span className="font-display font-bold text-primary">
-                    {formatCurrency(order.value)}
-                  </span>
-                  <span className="text-muted-foreground font-bold">₽</span>
-                </motion.div>
-                
-                <motion.div 
-                  className="flex items-center space-x-1"
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.3 }}
-                >
-                  <Clock className="w-3 h-3" />
-                  <span className="font-body">
-                    {formatDate(order.dueDate)}
-                  </span>
-                </motion.div>
-              </div>
+              <motion.div 
+                className="flex items-center space-x-1"
+                whileHover={{ scale: 1.05 }}
+                transition={{ type: "spring", stiffness: 300 }}
+              >
+                <span className="font-display font-bold text-primary">
+                  {formatCurrency(order.value)}
+                </span>
+                <span className="text-muted-foreground font-bold">₽</span>
+              </motion.div>
             </motion.div>
 
             {/* Исполнитель */}
